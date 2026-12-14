@@ -205,14 +205,12 @@ main{min-height:72vh}
 .card-foot{display:flex;align-items:center;justify-content:space-between;gap:.75rem;flex-wrap:wrap;margin-top:auto;padding-top:.5rem}
 
 /* Línea de pasos */
-.timeline{position:relative;display:grid;gap:1.25rem;padding-left:4.5rem;max-width:46rem}
-.timeline::before,.timeline::after{content:"";position:absolute;left:1.4rem;top:1.5rem;bottom:1.5rem;width:2px;border-radius:2px}
-.timeline::before{background:var(--line)}
-.timeline::after{background:linear-gradient(var(--accent),var(--warm));transform-origin:top}
+.timeline{--d:46px;--g:4.5rem;position:relative;display:grid;gap:1.25rem;padding-left:var(--g);max-width:46rem}
+.t-step:not(:last-child)::before{content:"";position:absolute;left:calc(var(--d)/2 - var(--g) - 1px);top:calc(1.15rem + var(--d)/2);width:2px;height:calc(100% + 1.25rem);border-radius:2px;background:var(--accent);transform-origin:top}
 .t-step{position:relative;display:flex;flex-direction:column;gap:.5rem;padding:1.4rem 1.5rem;background:var(--surface);border:1px solid var(--line);border-radius:20px;min-width:0}
 .t-step p{color:var(--muted)}
 .t-step .btn{align-self:flex-start;margin-top:.5rem}
-.num{position:absolute;left:-4.5rem;top:1.15rem;display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:var(--accent);color:var(--accent-fg);font:700 1.0625rem var(--font-display);box-shadow:0 0 0 6px var(--bg)}
+.num{position:absolute;left:calc(-1*var(--g));top:1.15rem;display:grid;place-items:center;width:var(--d);height:var(--d);border-radius:50%;background:var(--accent);color:var(--accent-fg);font:700 1.0625rem var(--font-display);box-shadow:0 0 0 6px var(--bg)}
 
 /* Facilitadores */
 .team{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:1.25rem}
@@ -289,7 +287,7 @@ footer{border-top:1px solid var(--line);padding-block:2.5rem}
   .view.active .mark{animation:mark 1s var(--ease) .7s both}
   .track{animation:slide 45s linear infinite}
   .marquee:hover .track{animation-play-state:paused}
-  .view.active .timeline::after{animation:draw 1.3s var(--ease) .3s both}
+  .view.active .t-step:not(:last-child)::before{animation:draw .9s var(--ease) both;animation-delay:calc(var(--i)*80ms + .35s)}
   .photo::after{animation:shimmer 3.2s ease-in-out infinite}
   .route.go{animation:bar .8s ease}
 }
@@ -303,9 +301,7 @@ footer{border-top:1px solid var(--line);padding-block:2.5rem}
   .orb-wrap{order:-1}
   .orb{width:clamp(200px,58vw,300px)}
   .foot-grid{grid-template-columns:minmax(0,1fr)}
-  .timeline{padding-left:3.5rem}
-  .timeline::before,.timeline::after{left:1.1rem}
-  .num{left:-3.5rem;width:40px;height:40px}
+  .timeline{--d:40px;--g:3.5rem}
 }
 @media (max-width:560px){
   .row{grid-template-columns:minmax(0,1fr)}
